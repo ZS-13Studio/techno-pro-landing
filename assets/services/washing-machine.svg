@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="250" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Стиральная машина">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#047857"/></linearGradient></defs>
+  <rect width="400" height="250" fill="url(#g)"/>
+  <circle cx="345" cy="35" r="70" fill="#FFFFFF" opacity=".1"/>
+  <circle cx="30" cy="225" r="55" fill="#FFFFFF" opacity=".1"/>
+  <circle cx="200" cy="125" r="82" fill="#FFFFFF" opacity=".14"/>
+  <path d="M60 55l6 16 16 6-16 6-6 16-6-16-16-6 16-6z" fill="#FFFFFF" opacity=".18"/>
+  <g transform="translate(140,65) scale(5)" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="3" width="16" height="18" rx="2"/>
+    <circle cx="12" cy="13.5" r="4.5"/>
+    <path d="M7.5 6.5h.01M11 6.5h.01"/>
+    <path d="M4 8.5h16"/>
+  </g>
+</svg>

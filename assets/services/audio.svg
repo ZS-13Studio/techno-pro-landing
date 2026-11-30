@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="250" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Аудиотехника">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#5B21B6"/></linearGradient></defs>
+  <rect width="400" height="250" fill="url(#g)"/>
+  <circle cx="345" cy="35" r="70" fill="#FFFFFF" opacity=".1"/>
+  <circle cx="30" cy="225" r="55" fill="#FFFFFF" opacity=".1"/>
+  <circle cx="200" cy="125" r="82" fill="#FFFFFF" opacity=".14"/>
+  <path d="M340 180l6 16 16 6-16 6-6 16-6-16-16-6 16-6z" fill="#FFFFFF" opacity=".18"/>
+  <g transform="translate(140,65) scale(5)" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="6" y="3" width="12" height="18" rx="2"/>
+    <circle cx="12" cy="14" r="3.5"/>
+    <circle cx="12" cy="7.5" r="1"/>
+  </g>
+</svg>
