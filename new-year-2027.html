@@ -4,25 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>С Новым 2027 годом! ✨ Пусть сбудется всё хорошее</title>
-  <meta name="description" content="Интерактивная новогодняя открытка: падающий снег, гирлянда, таймер до 2027 года, ёлка желаний, овечка-символ года и генератор поздравлений.">
-  <meta name="theme-color" content="#D6E4F0">
+  <meta name="description" content="Интерактивная новогодняя открытка: волшебная ночь, падающий снег, гирлянда, таймер до 2027 года, Дед Мороз под ёлкой, ёлка желаний, овечка и генератор поздравлений.">
+  <meta name="theme-color" content="#0B1226">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Comfortaa:wght@600;700&display=swap" rel="stylesheet">
   <style>
-    /* ============ База ============ */
+    /* ============ Ночная палитра ============ */
     :root{
-      --bg:#D6E4F0;
-      --ink:#2C4A72;
-      --ink-soft:#4A6076;
+      --bg:#0B1226;
+      --ink:#EAF1FF;
+      --ink-soft:#A9B8D4;
       --gold:#F5B841;
       --gold-soft:#FFD166;
-      --green:#79B47E;
-      --pink:#F7A8C4;
-      --mint:#8ED9C0;
+      --green:#2E7D5B;
+      --pink:#FF9EC4;
+      --mint:#7FE3C1;
       --blue:#7FB3F5;
-      --red:#EF6F8B;
-      --purple:#C79BF2;
+      --glass:rgba(16,26,52,.78);
     }
     *{margin:0;padding:0;box-sizing:border-box}
     html{scroll-behavior:smooth}
@@ -33,7 +32,7 @@
 
     /* ============ Снег ============ */
     #snow{position:fixed;inset:0;pointer-events:none;z-index:6;overflow:hidden}
-    #snow span{position:absolute;top:-6vh;color:#fff;animation-name:snow-fall;animation-timing-function:linear;animation-iteration-count:infinite;text-shadow:0 0 6px rgba(130,170,215,.45);will-change:transform}
+    #snow span{position:absolute;top:-6vh;color:#fff;animation-name:snow-fall;animation-timing-function:linear;animation-iteration-count:infinite;text-shadow:0 0 6px rgba(180,205,240,.5);will-change:transform}
     @keyframes snow-fall{
       0%{transform:translate3d(0,-6vh,0) rotate(0deg)}
       25%{transform:translate3d(2vw,25vh,0) rotate(90deg)}
@@ -46,13 +45,13 @@
     .garland{position:fixed;top:0;left:0;right:0;height:80px;z-index:40;pointer-events:none}
     .garland .wire{position:absolute;top:0;left:0;display:block}
     .bulb{position:absolute;width:13px;height:17px;border-radius:7px 7px 10px 10px;transform:translateX(-50%);animation:bulb-glow 1.6s ease-in-out infinite;will-change:opacity,filter}
-    .bulb::before{content:"";position:absolute;top:-5px;left:50%;transform:translateX(-50%);width:7px;height:6px;background:#7A8CA6;border-radius:2px}
-    @keyframes bulb-glow{0%,100%{opacity:.55;filter:brightness(.85)}50%{opacity:1;filter:brightness(1.3)}}
+    .bulb::before{content:"";position:absolute;top:-5px;left:50%;transform:translateX(-50%);width:7px;height:6px;background:#3D5380;border-radius:2px}
+    @keyframes bulb-glow{0%,100%{opacity:.5;filter:brightness(.8)}50%{opacity:1;filter:brightness(1.45)}}
 
     /* ============ Секции ============ */
     .panel{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:110px 20px 70px;text-align:center}
     .sec-head{max-width:640px;margin-bottom:36px}
-    .eyebrow{display:inline-block;font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#8AA3C4;margin-bottom:10px}
+    .eyebrow{display:inline-block;font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#7E93C4;margin-bottom:10px}
     h1,h2{font-family:'Comfortaa','Nunito',cursive;line-height:1.2}
     h2{font-size:clamp(26px,4.5vw,40px);color:var(--ink)}
     .sec-sub{color:var(--ink-soft);font-size:17px}
@@ -60,71 +59,72 @@
     [data-reveal]{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}
     [data-reveal].revealed{opacity:1;transform:none}
 
-    .btn{display:inline-flex;align-items:center;gap:10px;border:none;border-radius:999px;padding:16px 34px;font-size:17px;font-weight:800;color:#5C4306;background:linear-gradient(180deg,var(--gold-soft),var(--gold));box-shadow:0 10px 24px rgba(245,184,65,.4);transition:transform .25s,box-shadow .25s;text-decoration:none}
+    .btn{display:inline-flex;align-items:center;gap:10px;border:none;border-radius:999px;padding:16px 34px;font-size:17px;font-weight:800;color:#5C4306;background:linear-gradient(180deg,var(--gold-soft),var(--gold));box-shadow:0 10px 24px rgba(245,184,65,.35);transition:transform .25s,box-shadow .25s;text-decoration:none}
     .btn:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(245,184,65,.5)}
     .btn:active{transform:translateY(-1px)}
 
-    /* ============ 1. Hero ============ */
-    .hero{min-height:100vh;background:linear-gradient(180deg,#EDF5FB 0%,var(--bg) 100%)}
-    .hero-inner{max-width:860px;display:flex;flex-direction:column;align-items:center;will-change:transform,opacity}
-    .hero-badge{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#5E7BA0;background:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.9);padding:8px 18px;border-radius:999px;margin-bottom:22px;backdrop-filter:blur(4px)}
-    .hero h1{font-size:clamp(36px,7vw,64px);font-weight:700;color:#2F5596;text-shadow:0 0 22px rgba(255,255,255,.95),0 0 44px rgba(255,255,255,.6),0 3px 0 rgba(255,255,255,.5)}
-    .hero-sub{font-size:clamp(17px,2.6vw,22px);color:#5E7BA0;font-family:'Comfortaa',cursive;margin:14px 0 30px}
-    .hero-art{width:min(92vw,660px);height:auto;will-change:transform}
-    .scroll-hint{margin-top:8px;color:#8AA3C4;font-size:14px}
+    /* ============ 1. Hero — новогодняя ночь ============ */
+    .hero{min-height:100vh;position:relative;overflow:hidden;background:linear-gradient(180deg,#070D1F 0%,#0F1B3C 100%)}
+    .night-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+    .hero-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(7,13,31,.5) 0%,rgba(7,13,31,.2) 45%,rgba(9,16,34,.85) 100%)}
+    #stars{position:absolute;inset:0;z-index:1;overflow:hidden}
+    #stars span{position:absolute;border-radius:50%;background:#FFFFFF;animation:twinkle var(--d,3s) ease-in-out var(--dl,0s) infinite alternate;will-change:opacity,transform}
+    @keyframes twinkle{0%,100%{opacity:.15;transform:scale(.75)}50%{opacity:1;transform:scale(1.2)}}
+    .hero-inner{position:relative;z-index:2;max-width:880px;display:flex;flex-direction:column;align-items:center;will-change:transform,opacity}
+    .hero-badge{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#CFE0F2;background:rgba(10,18,38,.55);border:1px solid rgba(255,255,255,.18);padding:8px 18px;border-radius:999px;margin-bottom:22px;backdrop-filter:blur(4px)}
+    .hero h1{font-size:clamp(36px,7vw,64px);font-weight:700;color:#FFFFFF;text-shadow:0 0 26px rgba(255,209,102,.55),0 0 70px rgba(127,179,245,.4),0 3px 14px rgba(0,0,0,.45)}
+    .hero-sub{font-size:clamp(17px,2.6vw,22px);color:#B9C7E2;font-family:'Comfortaa',cursive;margin:14px 0 30px}
+    .hero-art{width:min(92vw,680px);height:auto;will-change:transform;filter:drop-shadow(0 0 30px rgba(255,209,102,.12))}
+    .scroll-hint{margin-top:8px;color:#7186AC;font-size:14px}
 
     /* ============ 2. Flip-таймер ============ */
-    /* Размер карточки задан через переменную --ch: все смещения половинок считаются от неё,
-       поэтому верхняя и нижняя половины цифры всегда совпадают на любом экране */
-    .countdown{background:#F4F9FD}
+    .countdown{background:#0C152B}
     .clock{display:flex;gap:18px 8px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
     .clock-group{display:flex;flex-direction:column;align-items:center;gap:10px}
     .digits{display:flex;gap:6px}
-    .colon{font-family:'Comfortaa',cursive;font-size:38px;font-weight:700;color:#8AA3C4;line-height:78px;margin:0 2px;animation:colon-blink 1s steps(1) infinite}
+    .colon{font-family:'Comfortaa',cursive;font-size:38px;font-weight:700;color:#5F76A8;line-height:78px;margin:0 2px;animation:colon-blink 1s steps(1) infinite}
     @keyframes colon-blink{50%{opacity:.25}}
-    .g-label{font-size:14px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#7E97B8}
+    .g-label{font-size:14px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#7E93C4}
     .flip-card{--ch:78px;position:relative;width:58px;height:var(--ch);perspective:280px}
-    .half{position:absolute;left:0;width:100%;height:50%;overflow:hidden;background:#FFFFFF;backface-visibility:hidden}
-    .half span{position:absolute;top:0;left:0;width:100%;height:var(--ch);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:38px;color:#24427A;font-variant-numeric:tabular-nums}
-    .half.top{top:0;border-radius:10px 10px 0 0;border-bottom:2px solid #E3ECF4;box-shadow:inset 0 -14px 18px -14px rgba(36,66,122,.25)}
-    .half.bottom{top:50%;border-radius:0 0 10px 10px;background:#F1F6FA;box-shadow:inset 0 14px 18px -14px rgba(36,66,122,.18)}
+    .half{position:absolute;left:0;width:100%;height:50%;overflow:hidden;background:#1D2B52;backface-visibility:hidden}
+    .half span{position:absolute;top:0;left:0;width:100%;height:var(--ch);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:38px;color:#FFD166;font-variant-numeric:tabular-nums}
+    .half.top{top:0;border-radius:10px 10px 0 0;border-bottom:2px solid rgba(255,255,255,.1);box-shadow:inset 0 -14px 18px -14px rgba(0,0,0,.65)}
+    .half.bottom{top:50%;border-radius:0 0 10px 10px;background:#15203E;box-shadow:inset 0 14px 18px -14px rgba(0,0,0,.55)}
     .half.bottom span{top:calc(var(--ch) / -2)}
-    .flip-top{top:0;transform-origin:50% 100%;z-index:3;border-radius:10px 10px 0 0;border-bottom:2px solid #E3ECF4}
+    .flip-top{top:0;transform-origin:50% 100%;z-index:3;border-radius:10px 10px 0 0;border-bottom:2px solid rgba(255,255,255,.1)}
     .flip-top span{top:0}
-    .flip-bottom{top:50%;transform-origin:50% 0%;z-index:2;border-radius:0 0 10px 10px;background:#F1F6FA}
+    .flip-bottom{top:50%;transform-origin:50% 0%;z-index:2;border-radius:0 0 10px 10px;background:#15203E}
     .flip-bottom span{top:calc(var(--ch) / -2)}
-    /* ФИКС: слои переворота по умолчанию повернуты ребром (невидимы).
-       Раньше .flip-top висел видимым и показывал СТАРУЮ цифру поверх новой —
-       из-за этого верх и низ цифры «смешивались» */
+    /* Слои переворота по умолчанию повернуты ребром (невидимы) */
     .flip-card .flip-top{transform:rotateX(-90deg)}
     .flip-card .flip-bottom{transform:rotateX(90deg)}
     .flip-card.flipping .flip-top{animation:flip-top .3s ease-in forwards}
     .flip-card.flipping .flip-bottom{animation:flip-bottom .3s ease-out .3s forwards}
     @keyframes flip-top{0%{transform:rotateX(0)}100%{transform:rotateX(-90deg)}}
     @keyframes flip-bottom{0%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
-    .ms-row{margin-top:22px;font-size:15px;font-weight:800;color:#C99118;font-variant-numeric:tabular-nums;letter-spacing:1px}
-    .cd-note{margin-top:14px;font-family:'Comfortaa',cursive;color:#5E7BA0}
+    .ms-row{margin-top:22px;font-size:15px;font-weight:800;color:var(--gold-soft);font-variant-numeric:tabular-nums;letter-spacing:1px}
+    .cd-note{margin-top:14px;font-family:'Comfortaa',cursive;color:#8FA6CC}
 
     /* ============ 3. Ёлка желаний ============ */
-    .tree-sec{background:var(--bg)}
+    .tree-sec{background:#0A1329}
     .tree-wrap{position:relative;width:min(400px,86vw);aspect-ratio:260/320;margin:0 auto}
     .tree-wrap>svg{width:100%;height:100%;display:block}
-    .ball{position:absolute;left:var(--x);top:var(--y);width:34px;height:34px;border-radius:50%;border:none;transform:translate(-50%,-50%);background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.9),var(--c) 55%,rgba(0,0,0,.18) 130%);box-shadow:0 5px 12px rgba(31,59,99,.22),inset -3px -5px 8px rgba(0,0,0,.12),inset 3px 4px 8px rgba(255,255,255,.45);cursor:pointer;animation:ball-float 3.6s ease-in-out infinite;padding:0;z-index:2}
+    .ball{position:absolute;left:var(--x);top:var(--y);width:34px;height:34px;border-radius:50%;border:none;transform:translate(-50%,-50%);background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),var(--c) 55%,rgba(0,0,0,.35) 130%);box-shadow:0 6px 14px rgba(0,0,0,.45),0 0 18px -4px var(--c),inset -3px -5px 8px rgba(0,0,0,.15),inset 3px 4px 8px rgba(255,255,255,.5);cursor:pointer;animation:ball-float 3.6s ease-in-out infinite;padding:0;z-index:2}
     .ball::before{content:"";position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:10px;height:7px;background:var(--gold);border-radius:3px 3px 0 0}
-    .ball::after{content:"";position:absolute;bottom:calc(100% + 11px);left:50%;transform:translateX(-50%);width:2px;height:14px;background:#7A8CA6}
-    .ball:hover{box-shadow:0 8px 18px rgba(31,59,99,.3),inset -3px -5px 8px rgba(0,0,0,.12),inset 3px 4px 8px rgba(255,255,255,.5)}
+    .ball::after{content:"";position:absolute;bottom:calc(100% + 11px);left:50%;transform:translateX(-50%);width:2px;height:14px;background:#52678F}
+    .ball:hover{box-shadow:0 8px 18px rgba(0,0,0,.5),0 0 22px -2px var(--c),inset -3px -5px 8px rgba(0,0,0,.15),inset 3px 4px 8px rgba(255,255,255,.5)}
     @keyframes ball-float{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,calc(-50% - 7px))}}
     .ball.popped{transform:translate(-50%,-50%) scale(1.8);opacity:0;pointer-events:none;transition:transform .25s ease,opacity .25s ease;animation:none}
-    .wish-card{max-width:540px;margin:28px auto 0;background:#fff;border:2px dashed var(--pink);border-radius:18px;padding:22px 26px;box-shadow:0 12px 30px rgba(44,74,120,.14);font-size:17px;color:var(--ink)}
+    .wish-card{max-width:540px;margin:28px auto 0;background:var(--glass);border:2px dashed var(--pink);border-radius:18px;padding:22px 26px;box-shadow:0 12px 30px rgba(0,0,0,.4);font-size:17px;color:var(--ink);backdrop-filter:blur(6px)}
     .wish-card.pop{animation:card-pop .45s cubic-bezier(.3,.7,.3,1.25)}
     @keyframes card-pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
-    .all-done{margin-top:16px;display:inline-block;background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#5C4306;font-weight:800;padding:10px 22px;border-radius:999px;box-shadow:0 8px 20px rgba(245,184,65,.4)}
-    .tree-hint{margin-top:14px;color:#7E97B8;font-size:15px}
+    .all-done{margin-top:16px;display:inline-block;background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#5C4306;font-weight:800;padding:10px 22px;border-radius:999px;box-shadow:0 8px 20px rgba(245,184,65,.35)}
+    .tree-hint{margin-top:14px;color:#7E93C4;font-size:15px}
 
     /* ============ 4. Овечка ============ */
-    .sheep-sec{background:linear-gradient(180deg,#FFF3F7,#FDEFF4)}
+    .sheep-sec{background:linear-gradient(180deg,#131A3C,#191539)}
     .sheep-wrap{width:min(380px,84vw)}
-    .sheep-wrap svg{width:100%;height:auto;display:block;cursor:pointer}
+    .sheep-wrap svg{width:100%;height:auto;display:block;cursor:pointer;filter:drop-shadow(0 0 26px rgba(255,209,102,.1))}
     #sheepBox .hoof{transform-box:fill-box;transform-origin:60% 12%}
     #sheepBox.waving .hoof{animation:wave .55s ease-in-out 3}
     @keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-30deg)}}
@@ -132,40 +132,41 @@
     #sheepBox.winking .eyelid{transform:scaleY(1)}
     #sheepBox .blush{opacity:.4;transition:opacity .35s}
     #sheepBox.blushing .blush{opacity:.95}
-    .pet-hint{margin-top:16px;color:#B77C93;font-size:15px;font-weight:700}
+    .pet-hint{margin-top:16px;color:#D98CB0;font-size:15px;font-weight:700}
     .heart{position:fixed;font-size:26px;z-index:65;pointer-events:none}
 
     /* ============ 5. Снеговик ============ */
-    .snowman-sec{height:230vh;position:relative;background:linear-gradient(180deg,#E9F2FA,#F6FAFD)}
+    .snowman-sec{height:230vh;position:relative;background:linear-gradient(180deg,#0B142C,#0F1B38)}
     .snowman-sticky{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:90px}
     .snowman-stage{width:min(340px,80vw)}
-    .snowman-stage svg{width:100%;height:auto;display:block}
+    .snowman-stage svg{width:100%;height:auto;display:block;filter:drop-shadow(0 0 26px rgba(159,182,230,.12))}
     .sm-part{opacity:0;transform:translateY(46px) scale(.85);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.3,1.25);will-change:opacity,transform}
     .sm-part.on{opacity:1;transform:none}
-    .snowman-caption{margin-top:18px;font-family:'Comfortaa',cursive;color:#5E7BA0;font-size:16px;min-height:24px}
+    .snowman-caption{margin-top:18px;font-family:'Comfortaa',cursive;color:#8FA6CC;font-size:16px;min-height:24px}
 
     /* ============ 6. Генератор открыток ============ */
-    .cardgen{background:linear-gradient(180deg,#FFFFFF,#F2F8FD)}
+    .cardgen{background:linear-gradient(180deg,#0D1630,#0A1124)}
     .card-form{display:flex;flex-direction:column;align-items:center;gap:16px;width:min(520px,92vw)}
-    .card-form input{width:100%;padding:15px 22px;border:2px solid #C7D9EA;border-radius:999px;font-size:17px;color:var(--ink);outline:none;background:#fff;transition:border-color .2s,box-shadow .2s;text-align:center}
-    .card-form input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(127,179,245,.2)}
-    .greeting-card{width:min(560px,92vw);margin-top:26px;background:#fff;border:2px solid var(--blue);border-radius:22px;padding:34px 30px;box-shadow:0 14px 34px rgba(44,74,120,.16);position:relative;overflow:hidden}
+    .card-form input{width:100%;padding:15px 22px;border:2px solid #2C3E6B;border-radius:999px;font-size:17px;color:var(--ink);outline:none;background:rgba(10,18,38,.8);transition:border-color .2s,box-shadow .2s;text-align:center}
+    .card-form input::placeholder{color:#6E85B0}
+    .card-form input:focus{border-color:var(--gold-soft);box-shadow:0 0 0 4px rgba(255,209,102,.15)}
+    .greeting-card{width:min(560px,92vw);margin-top:26px;background:var(--glass);border:2px solid rgba(255,209,102,.5);border-radius:22px;padding:34px 30px;box-shadow:0 14px 34px rgba(0,0,0,.45);position:relative;overflow:hidden;backdrop-filter:blur(6px)}
     .greeting-card.pop{animation:card-pop .5s cubic-bezier(.3,.7,.3,1.25)}
-    .greeting-card::before{content:"❄";position:absolute;top:10px;left:16px;font-size:22px;color:#BFD6EA}
-    .greeting-card::after{content:"❄";position:absolute;top:12px;right:16px;font-size:18px;color:#BFD6EA}
-    #gText{font-family:'Comfortaa',cursive;font-size:clamp(19px,3vw,25px);line-height:1.5;color:#2F5596}
+    .greeting-card::before{content:"❄";position:absolute;top:10px;left:16px;font-size:22px;color:#3A4C7E}
+    .greeting-card::after{content:"❄";position:absolute;top:12px;right:16px;font-size:18px;color:#3A4C7E}
+    #gText{font-family:'Comfortaa',cursive;font-size:clamp(19px,3vw,25px);line-height:1.5;color:#FFE9A8}
     .g-sheep{width:130px;margin:20px auto 0}
     .share-row{margin-top:18px}
-    .btn-ghost{background:#fff;color:var(--ink);border:2px solid #C7D9EA;box-shadow:none}
-    .btn-ghost:hover{border-color:var(--blue);color:#2F5596}
+    .btn-ghost{background:rgba(16,26,52,.7);color:var(--ink);border:2px solid #2C3E6B;box-shadow:none}
+    .btn-ghost:hover{border-color:var(--gold-soft);color:#FFE9A8}
 
     /* ============ Конфетти, тосты ============ */
     .confetti{position:fixed;width:8px;height:12px;z-index:60;pointer-events:none;will-change:transform,opacity}
-    .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#24427A;color:#fff;padding:12px 24px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:70}
+    .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--gold-soft);color:#4A3608;padding:12px 24px;border-radius:999px;font-weight:800;opacity:0;pointer-events:none;transition:.3s;z-index:70}
     .toast.show{opacity:1;transform:translate(-50%,0)}
 
     /* ============ Футер ============ */
-    footer{background:#2C4A78;color:#CFE0F2;text-align:center;padding:34px 20px;font-size:15px}
+    footer{background:#060B18;color:#9FB0CE;text-align:center;padding:34px 20px;font-size:15px}
 
     /* ============ Адаптив ============ */
     @media (max-width:600px){
@@ -176,7 +177,7 @@
       .clock{gap:16px 5px}
     }
     @media (prefers-reduced-motion:reduce){
-      #snow span,.bulb,.ball,.colon{animation:none!important}
+      #snow span,.bulb,.ball,.colon,#stars span{animation:none!important}
       html{scroll-behavior:auto}
       [data-reveal]{transition:none;opacity:1;transform:none}
     }
@@ -194,34 +195,39 @@
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <symbol id="tree-sym" viewBox="0 0 260 320">
-        <ellipse cx="130" cy="308" rx="86" ry="12" fill="#FFFFFF" opacity=".85"/>
-        <rect x="118" y="266" width="24" height="40" rx="7" fill="#8B6B4F"/>
-        <g stroke="#5F9E63" stroke-width="12" stroke-linejoin="round" fill="#79B47E">
+        <ellipse cx="130" cy="308" rx="86" ry="12" fill="#FFFFFF" opacity=".16"/>
+        <rect x="118" y="266" width="24" height="40" rx="7" fill="#6E5335"/>
+        <g stroke="#1F5138" stroke-width="12" stroke-linejoin="round" fill="#2E7D5B">
           <path d="M130 52 L184 134 L76 134 Z"/>
           <path d="M130 106 L198 210 L62 210 Z"/>
           <path d="M130 170 L212 274 L48 274 Z"/>
         </g>
-        <g fill="#FFFFFF" opacity=".9">
+        <g fill="#FFFFFF" opacity=".95">
           <circle cx="106" cy="128" r="7"/><circle cx="156" cy="122" r="6"/>
           <circle cx="84" cy="202" r="7"/><circle cx="178" cy="198" r="7"/>
           <circle cx="118" cy="240" r="6"/><circle cx="162" cy="246" r="7"/>
         </g>
-        <g fill="#FFD166">
+        <g fill="#FFD166" opacity=".3">
+          <circle cx="130" cy="98" r="11"/><circle cx="102" cy="162" r="11"/><circle cx="158" cy="158" r="11"/>
+          <circle cx="94" cy="242" r="11"/><circle cx="168" cy="240" r="11"/><circle cx="130" cy="218" r="11"/>
+        </g>
+        <g fill="#FFE59A">
           <circle cx="130" cy="98" r="5"/><circle cx="102" cy="162" r="5"/><circle cx="158" cy="158" r="5"/>
           <circle cx="94" cy="242" r="5"/><circle cx="168" cy="240" r="5"/><circle cx="130" cy="218" r="5"/>
         </g>
-        <circle cx="146" cy="178" r="8" fill="#F26D7D"/>
-        <circle cx="112" cy="196" r="8" fill="#7FB3F5"/>
-        <circle cx="150" cy="252" r="8" fill="#C79BF2"/>
-        <path d="M130 24 l7 16 16 7 -16 7 -7 16 -7 -16 -16 -7 16 -7z" fill="#FFD166" stroke="#F5B841" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="146" cy="178" r="8" fill="#FF6B8A"/><circle cx="143.5" cy="175.5" r="2.5" fill="#FFFFFF" opacity=".8"/>
+        <circle cx="112" cy="196" r="8" fill="#6FB1FF"/><circle cx="109.5" cy="193.5" r="2.5" fill="#FFFFFF" opacity=".8"/>
+        <circle cx="150" cy="252" r="8" fill="#C79BF2"/><circle cx="147.5" cy="249.5" r="2.5" fill="#FFFFFF" opacity=".8"/>
+        <circle cx="130" cy="47" r="20" fill="#FFD166" opacity=".22"/>
+        <path d="M130 24 l7 16 16 7 -16 7 -7 16 -7 -16 -16 -7 16 -7z" fill="#FFD166" stroke="#E8A93D" stroke-width="2" stroke-linejoin="round"/>
       </symbol>
       <symbol id="sheep-sym" viewBox="0 0 420 380">
-        <ellipse cx="210" cy="352" rx="150" ry="18" fill="#FFFFFF" opacity=".8"/>
-        <g fill="#E8D5BE">
+        <ellipse cx="210" cy="352" rx="150" ry="18" fill="#FFFFFF" opacity=".14"/>
+        <g fill="#E3D0B8">
           <ellipse cx="138" cy="344" rx="30" ry="15"/>
           <ellipse cx="282" cy="344" rx="30" ry="15"/>
         </g>
-        <g fill="#FDFDFC" stroke="#D9E2EC" stroke-width="3">
+        <g fill="#F4F7FD" stroke="#C9D6E8" stroke-width="3">
           <circle cx="130" cy="268" r="46"/>
           <circle cx="180" cy="290" r="50"/>
           <circle cx="240" cy="288" r="50"/>
@@ -230,23 +236,23 @@
           <circle cx="158" cy="232" r="42"/>
           <circle cx="268" cy="228" r="42"/>
         </g>
-        <g fill="#8B6B4F">
+        <g fill="#7A5C42">
           <ellipse cx="178" cy="348" rx="16" ry="12"/>
           <ellipse cx="246" cy="344" rx="16" ry="12"/>
         </g>
-        <g fill="#FDFDFC" stroke="#D9E2EC" stroke-width="3">
+        <g fill="#F4F7FD" stroke="#C9D6E8" stroke-width="3">
           <circle cx="166" cy="138" r="26"/>
           <circle cx="254" cy="138" r="26"/>
           <circle cx="190" cy="110" r="26"/>
           <circle cx="230" cy="110" r="26"/>
           <circle cx="210" cy="96" r="24"/>
         </g>
-        <ellipse cx="152" cy="152" rx="24" ry="14" fill="#FDFDFC" stroke="#D9E2EC" stroke-width="3" transform="rotate(-20 152 152)"/>
-        <ellipse cx="268" cy="152" rx="24" ry="14" fill="#FDFDFC" stroke="#D9E2EC" stroke-width="3" transform="rotate(20 268 152)"/>
+        <ellipse cx="152" cy="152" rx="24" ry="14" fill="#F4F7FD" stroke="#C9D6E8" stroke-width="3" transform="rotate(-20 152 152)"/>
+        <ellipse cx="268" cy="152" rx="24" ry="14" fill="#F4F7FD" stroke="#C9D6E8" stroke-width="3" transform="rotate(20 268 152)"/>
         <ellipse cx="154" cy="153" rx="13" ry="7" fill="#F3B9C4" transform="rotate(-20 154 153)"/>
         <ellipse cx="266" cy="153" rx="13" ry="7" fill="#F3B9C4" transform="rotate(20 266 153)"/>
         <ellipse cx="210" cy="158" rx="50" ry="44" fill="#F7E8D7"/>
-        <g fill="#FDFDFC" stroke="#D9E2EC" stroke-width="3">
+        <g fill="#F4F7FD" stroke="#C9D6E8" stroke-width="3">
           <circle cx="182" cy="128" r="17"/>
           <circle cx="210" cy="121" r="19"/>
           <circle cx="238" cy="128" r="17"/>
@@ -260,13 +266,44 @@
         <ellipse cx="210" cy="171" rx="4.5" ry="3.4" fill="#D98E8E"/>
         <path d="M203 180 q7 6 14 0" stroke="#B97A6F" stroke-width="3" fill="none" stroke-linecap="round"/>
         <rect x="172" y="196" width="76" height="20" rx="10" fill="#F7A8C4"/>
-        <rect x="176" y="199" width="68" height="5" rx="2.5" fill="#8ED9C0" opacity=".85"/>
-        <rect x="176" y="207" width="68" height="5" rx="2.5" fill="#FFD166" opacity=".85"/>
+        <rect x="176" y="199" width="68" height="5" rx="2.5" fill="#7FE3C1" opacity=".9"/>
+        <rect x="176" y="207" width="68" height="5" rx="2.5" fill="#FFD166" opacity=".9"/>
         <g transform="rotate(10 226 216)">
           <rect x="216" y="208" width="22" height="46" rx="10" fill="#F7A8C4"/>
-          <rect x="218" y="252" width="5" height="10" rx="2" fill="#8ED9C0"/>
+          <rect x="218" y="252" width="5" height="10" rx="2" fill="#7FE3C1"/>
           <rect x="225" y="252" width="5" height="10" rx="2" fill="#FFD166"/>
           <rect x="232" y="252" width="5" height="10" rx="2" fill="#7FB3F5"/>
+        </g>
+      </symbol>
+      <symbol id="dedmoroz-sym" viewBox="0 0 320 420">
+        <ellipse cx="165" cy="398" rx="118" ry="15" fill="#FFFFFF" opacity=".14"/>
+        <ellipse cx="72" cy="330" rx="46" ry="40" fill="#8F6E48"/>
+        <path d="M52 296 q20 -12 42 0" stroke="#6E5335" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <path d="M104 386 Q90 226 130 178 Q146 160 168 160 Q190 160 206 178 Q246 226 232 386 Q168 402 104 386 Z" fill="#D94848" stroke="#B93B3B" stroke-width="10" stroke-linejoin="round"/>
+        <rect x="159" y="176" width="18" height="196" rx="9" fill="#F5F7FB"/>
+        <rect x="100" y="268" width="136" height="16" rx="8" fill="#1E2A44"/>
+        <rect x="151" y="262" width="24" height="28" rx="6" fill="#FFD166"/>
+        <ellipse cx="112" cy="246" rx="18" ry="14" fill="#E8D5BE"/>
+        <ellipse cx="228" cy="246" rx="18" ry="14" fill="#E8D5BE"/>
+        <path d="M122 126 Q124 66 166 58 Q208 66 210 126 Z" fill="#D94848" stroke="#B93B3B" stroke-width="8" stroke-linejoin="round"/>
+        <rect x="108" y="118" width="112" height="20" rx="10" fill="#F5F7FB"/>
+        <circle cx="166" cy="56" r="13" fill="#F5F7FB"/>
+        <circle cx="166" cy="156" r="30" fill="#F7E8D7"/>
+        <circle cx="154" cy="150" r="5" fill="#2E2A3A"/>
+        <circle cx="178" cy="150" r="5" fill="#2E2A3A"/>
+        <circle cx="156" cy="148" r="1.8" fill="#FFFFFF"/>
+        <circle cx="180" cy="148" r="1.8" fill="#FFFFFF"/>
+        <ellipse cx="166" cy="163" rx="6.5" ry="5" fill="#E89E9E"/>
+        <circle cx="142" cy="163" r="7" fill="#F7A8C4" opacity=".5"/>
+        <circle cx="190" cy="163" r="7" fill="#F7A8C4" opacity=".5"/>
+        <path d="M134 172 Q136 238 166 250 Q196 238 198 172 Q182 192 166 190 Q150 192 134 172 Z" fill="#F5F7FB"/>
+        <ellipse cx="152" cy="180" rx="17" ry="9" fill="#FFFFFF"/>
+        <ellipse cx="180" cy="180" rx="17" ry="9" fill="#FFFFFF"/>
+        <path d="M158 193 Q166 199 174 193" stroke="#D98E8E" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <g transform="translate(206,352)">
+          <rect x="0" y="0" width="52" height="44" rx="8" fill="#FFD166"/>
+          <rect x="20" y="0" width="12" height="44" fill="#FF6B8A"/>
+          <rect x="0" y="17" width="52" height="10" fill="#FF6B8A"/>
         </g>
       </symbol>
     </defs>
@@ -274,27 +311,36 @@
 
   <main>
 
-    <!-- ============ 1. Hero ============ -->
+    <!-- ============ 1. Hero — новогодняя ночь ============ -->
     <section class="panel hero" id="hero">
+      <img class="night-photo" src="assets/ny/hero.jpg" alt="" onerror="this.remove()">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div id="stars" aria-hidden="true"></div>
       <div class="hero-inner" id="heroInner">
-        <span class="hero-badge">🎄 31 декабря — уже скоро!</span>
+        <span class="hero-badge">🌙 Волшебная новогодняя ночь</span>
         <h1>С Новым 2027 годом!</h1>
         <p class="hero-sub">Пусть сбудется всё хорошее!</p>
-        <svg class="hero-art" id="heroArt" viewBox="0 0 680 420" role="img" aria-label="Овечка в шарфе у ёлки с подарками">
-          <ellipse cx="340" cy="392" rx="310" ry="24" fill="#FFFFFF" opacity=".9"/>
-          <use href="#tree-sym" x="40" y="58" width="250" height="310"/>
-          <use href="#sheep-sym" x="298" y="78" width="340" height="308"/>
-          <g transform="translate(292,338)">
-            <rect x="0" y="0" width="54" height="46" rx="8" fill="#F7A8C4"/>
-            <rect x="22" y="0" width="10" height="46" fill="#FFD166"/>
-            <rect x="0" y="18" width="54" height="9" fill="#FFD166"/>
+        <svg class="hero-art" id="heroArt" viewBox="0 0 680 470" role="img" aria-label="Дед Мороз под светящейся ёлкой в лунную ночь">
+          <circle cx="596" cy="84" r="46" fill="#FFF3CE" opacity=".16"/>
+          <circle cx="596" cy="84" r="30" fill="#FFF6D8"/>
+          <circle cx="586" cy="76" r="6" fill="#F2E4B8" opacity=".8"/>
+          <circle cx="604" cy="92" r="4" fill="#F2E4B8" opacity=".8"/>
+          <path d="M540 150l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="#FFE9A8" opacity=".8"/>
+          <path d="M84 110l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#9FB6E6" opacity=".7"/>
+          <path d="M330 70l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#FFE9A8" opacity=".6"/>
+          <ellipse cx="340" cy="436" rx="330" ry="26" fill="#E9F1FC" opacity=".16"/>
+          <ellipse cx="340" cy="440" rx="300" ry="20" fill="#DDE9F8" opacity=".22"/>
+          <use href="#tree-sym" x="28" y="78" width="255" height="314"/>
+          <use href="#dedmoroz-sym" x="356" y="66" width="300" height="394"/>
+          <g transform="translate(286,382)">
+            <rect x="0" y="0" width="56" height="48" rx="8" fill="#FF6B8A"/>
+            <rect x="23" y="0" width="10" height="48" fill="#FFD166"/>
+            <rect x="0" y="19" width="56" height="10" fill="#FFD166"/>
           </g>
-          <g transform="translate(352,350)">
-            <rect x="0" y="0" width="42" height="34" rx="7" fill="#8ED9C0"/>
-            <rect x="17" y="0" width="8" height="34" fill="#F7A8C4"/>
+          <g transform="translate(348,398)">
+            <rect x="0" y="0" width="44" height="36" rx="7" fill="#7FE3C1"/>
+            <rect x="18" y="0" width="8" height="36" fill="#F7A8C4"/>
           </g>
-          <path d="M640 120l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="#FFFFFF" opacity=".8"/>
-          <path d="M60 140l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#FFFFFF" opacity=".7"/>
         </svg>
         <a class="btn" href="#countdown">🎁 Загадать желание</a>
         <p class="scroll-hint">листай вниз — там таймер, ёлка желаний и сюрпризы</p>
@@ -330,9 +376,9 @@
       </div>
       <div class="tree-wrap" id="treeWrap" data-reveal>
         <svg viewBox="0 0 260 320" aria-hidden="true"><use href="#tree-sym"/></svg>
-        <button class="ball" style="--x:44%;--y:26%;--c:#F26D7D;animation-delay:0s" aria-label="Шарик с пожеланием 1"></button>
+        <button class="ball" style="--x:44%;--y:26%;--c:#FF6B8A;animation-delay:0s" aria-label="Шарик с пожеланием 1"></button>
         <button class="ball" style="--x:58%;--y:30%;--c:#FFC94D;animation-delay:.4s" aria-label="Шарик с пожеланием 2"></button>
-        <button class="ball" style="--x:37%;--y:42%;--c:#7FD8B4;animation-delay:.8s" aria-label="Шарик с пожеланием 3"></button>
+        <button class="ball" style="--x:37%;--y:42%;--c:#7FE3C1;animation-delay:.8s" aria-label="Шарик с пожеланием 3"></button>
         <button class="ball" style="--x:62%;--y:44%;--c:#7FB3F5;animation-delay:1.2s" aria-label="Шарик с пожеланием 4"></button>
         <button class="ball" style="--x:50%;--y:36%;--c:#C79BF2;animation-delay:1.6s" aria-label="Шарик с пожеланием 5"></button>
         <button class="ball" style="--x:40%;--y:60%;--c:#F5A25D;animation-delay:2s" aria-label="Шарик с пожеланием 6"></button>
@@ -353,12 +399,12 @@
       </div>
       <div class="sheep-wrap" id="sheepBox" data-reveal>
         <svg viewBox="0 0 420 380" role="img" aria-label="Милая овечка в шарфе — погладь её">
-          <ellipse cx="210" cy="352" rx="150" ry="18" fill="#FFFFFF" opacity=".8"/>
-          <g fill="#E8D5BE">
+          <ellipse cx="210" cy="352" rx="150" ry="18" fill="#FFFFFF" opacity=".14"/>
+          <g fill="#E3D0B8">
             <ellipse cx="138" cy="344" rx="30" ry="15"/>
             <ellipse cx="282" cy="344" rx="30" ry="15"/>
           </g>
-          <g fill="#FDFDFC" stroke="#D9E2EC" stroke-width="3">
+          <g fill="#F4F7FD" stroke="#C9D6E8" stroke-width="3">
             <circle cx="130" cy="268" r="46"/>
             <circle cx="180" cy="290" r="50"/>
             <circle cx="240" cy="288" r="50"/>
@@ -367,25 +413,25 @@
             <circle cx="158" cy="232" r="42"/>
             <circle cx="268" cy="228" r="42"/>
           </g>
-          <g fill="#8B6B4F">
+          <g fill="#7A5C42">
             <ellipse cx="178" cy="348" rx="16" ry="12"/>
           </g>
-          <g class="hoof" fill="#8B6B4F">
+          <g class="hoof" fill="#7A5C42">
             <ellipse cx="246" cy="340" rx="16" ry="12"/>
           </g>
-          <g fill="#FDFDFC" stroke="#D9E2EC" stroke-width="3">
+          <g fill="#F4F7FD" stroke="#C9D6E8" stroke-width="3">
             <circle cx="166" cy="138" r="26"/>
             <circle cx="254" cy="138" r="26"/>
             <circle cx="190" cy="110" r="26"/>
             <circle cx="230" cy="110" r="26"/>
             <circle cx="210" cy="96" r="24"/>
           </g>
-          <ellipse cx="152" cy="152" rx="24" ry="14" fill="#FDFDFC" stroke="#D9E2EC" stroke-width="3" transform="rotate(-20 152 152)"/>
-          <ellipse cx="268" cy="152" rx="24" ry="14" fill="#FDFDFC" stroke="#D9E2EC" stroke-width="3" transform="rotate(20 268 152)"/>
+          <ellipse cx="152" cy="152" rx="24" ry="14" fill="#F4F7FD" stroke="#C9D6E8" stroke-width="3" transform="rotate(-20 152 152)"/>
+          <ellipse cx="268" cy="152" rx="24" ry="14" fill="#F4F7FD" stroke="#C9D6E8" stroke-width="3" transform="rotate(20 268 152)"/>
           <ellipse cx="154" cy="153" rx="13" ry="7" fill="#F3B9C4" transform="rotate(-20 154 153)"/>
           <ellipse cx="266" cy="153" rx="13" ry="7" fill="#F3B9C4" transform="rotate(20 266 153)"/>
           <ellipse cx="210" cy="158" rx="50" ry="44" fill="#F7E8D7"/>
-          <g fill="#FDFDFC" stroke="#D9E2EC" stroke-width="3">
+          <g fill="#F4F7FD" stroke="#C9D6E8" stroke-width="3">
             <circle cx="182" cy="128" r="17"/>
             <circle cx="210" cy="121" r="19"/>
             <circle cx="238" cy="128" r="17"/>
@@ -400,11 +446,11 @@
           <ellipse cx="210" cy="171" rx="4.5" ry="3.4" fill="#D98E8E"/>
           <path d="M203 180 q7 6 14 0" stroke="#B97A6F" stroke-width="3" fill="none" stroke-linecap="round"/>
           <rect x="172" y="196" width="76" height="20" rx="10" fill="#F7A8C4"/>
-          <rect x="176" y="199" width="68" height="5" rx="2.5" fill="#8ED9C0" opacity=".85"/>
-          <rect x="176" y="207" width="68" height="5" rx="2.5" fill="#FFD166" opacity=".85"/>
+          <rect x="176" y="199" width="68" height="5" rx="2.5" fill="#7FE3C1" opacity=".9"/>
+          <rect x="176" y="207" width="68" height="5" rx="2.5" fill="#FFD166" opacity=".9"/>
           <g transform="rotate(10 226 216)">
             <rect x="216" y="208" width="22" height="46" rx="10" fill="#F7A8C4"/>
-            <rect x="218" y="252" width="5" height="10" rx="2" fill="#8ED9C0"/>
+            <rect x="218" y="252" width="5" height="10" rx="2" fill="#7FE3C1"/>
             <rect x="225" y="252" width="5" height="10" rx="2" fill="#FFD166"/>
             <rect x="232" y="252" width="5" height="10" rx="2" fill="#7FB3F5"/>
           </g>
@@ -422,40 +468,40 @@
         </div>
         <div class="snowman-stage" id="snowmanStage">
           <svg viewBox="0 0 320 360" role="img" aria-label="Снеговик собирается при скролле">
-            <ellipse cx="160" cy="330" rx="120" ry="16" fill="#FFFFFF" opacity=".85"/>
+            <ellipse cx="160" cy="330" rx="120" ry="16" fill="#FFFFFF" opacity=".14"/>
             <g class="sm-part">
-              <circle cx="160" cy="268" r="62" fill="#FDFDFC" stroke="#DCE6F0" stroke-width="4"/>
+              <circle cx="160" cy="268" r="62" fill="#F4F8FF" stroke="#46618F" stroke-width="4"/>
             </g>
             <g class="sm-part">
-              <circle cx="160" cy="186" r="46" fill="#FDFDFC" stroke="#DCE6F0" stroke-width="4"/>
-              <circle cx="140" cy="182" r="5" fill="#3B4A63"/>
-              <circle cx="152" cy="202" r="5" fill="#3B4A63"/>
-              <circle cx="168" cy="204" r="5" fill="#3B4A63"/>
+              <circle cx="160" cy="186" r="46" fill="#F4F8FF" stroke="#46618F" stroke-width="4"/>
+              <circle cx="140" cy="182" r="5" fill="#0F1B36"/>
+              <circle cx="152" cy="202" r="5" fill="#0F1B36"/>
+              <circle cx="168" cy="204" r="5" fill="#0F1B36"/>
             </g>
             <g class="sm-part">
-              <circle cx="160" cy="120" r="34" fill="#FDFDFC" stroke="#DCE6F0" stroke-width="4"/>
+              <circle cx="160" cy="120" r="34" fill="#F4F8FF" stroke="#46618F" stroke-width="4"/>
             </g>
             <g class="sm-part">
               <path d="M118 176 L64 148 M78 158 L60 134" stroke="#8B6B4F" stroke-width="6" fill="none" stroke-linecap="round"/>
               <path d="M202 176 L258 148" stroke="#8B6B4F" stroke-width="6" fill="none" stroke-linecap="round"/>
             </g>
             <g class="sm-part">
-              <path d="M128 154 q32 18 64 0 l-4 14 q-28 13 -56 0 z" fill="#EF6F8B"/>
-              <rect x="168" y="160" width="18" height="36" rx="8" fill="#EF6F8B" transform="rotate(14 177 178)"/>
+              <path d="M128 154 q32 18 64 0 l-4 14 q-28 13 -56 0 z" fill="#FF6B8A"/>
+              <rect x="168" y="160" width="18" height="36" rx="8" fill="#FF6B8A" transform="rotate(14 177 178)"/>
             </g>
             <g class="sm-part">
-              <path d="M138 90 L182 90 L174 58 L146 58 Z" fill="#7FA8D9"/>
-              <rect x="134" y="86" width="52" height="10" rx="5" fill="#5F87B8"/>
-              <path d="M146 58 Q160 42 174 58" stroke="#5F87B8" stroke-width="4" fill="none"/>
+              <path d="M138 90 L182 90 L174 58 L146 58 Z" fill="#5F87B8"/>
+              <rect x="134" y="86" width="52" height="10" rx="5" fill="#3F6498"/>
+              <path d="M146 58 Q160 42 174 58" stroke="#3F6498" stroke-width="4" fill="none"/>
             </g>
             <g class="sm-part">
               <path d="M160 112 L186 121 L160 126 Z" fill="#F5A25D"/>
-              <circle cx="145" cy="106" r="4.5" fill="#3B4A63"/>
-              <circle cx="171" cy="106" r="4.5" fill="#3B4A63"/>
-              <circle cx="147" cy="132" r="2.3" fill="#3B4A63"/>
-              <circle cx="154" cy="136" r="2.3" fill="#3B4A63"/>
-              <circle cx="162" cy="137" r="2.3" fill="#3B4A63"/>
-              <circle cx="170" cy="134" r="2.3" fill="#3B4A63"/>
+              <circle cx="145" cy="106" r="4.5" fill="#0F1B36"/>
+              <circle cx="171" cy="106" r="4.5" fill="#0F1B36"/>
+              <circle cx="147" cy="132" r="2.3" fill="#0F1B36"/>
+              <circle cx="154" cy="136" r="2.3" fill="#0F1B36"/>
+              <circle cx="162" cy="137" r="2.3" fill="#0F1B36"/>
+              <circle cx="170" cy="134" r="2.3" fill="#0F1B36"/>
             </g>
           </svg>
         </div>
@@ -510,6 +556,21 @@
         layer.innerHTML = html;
       })();
 
+      /* ============ Звёзды в Hero ============ */
+      (function initStars(){
+        var layer = document.getElementById('stars');
+        var count = window.innerWidth < 600 ? 50 : 95;
+        var html = '';
+        for(var i=0;i<count;i++){
+          var s = (1.2 + Math.random()*2).toFixed(1);
+          var d = (1.8 + Math.random()*3.5).toFixed(1);
+          var dl = (-Math.random()*d).toFixed(1);
+          var c = Math.random()<.75 ? '#FFFFFF' : '#FFE9A8';
+          html += '<span style="left:'+(Math.random()*100).toFixed(2)+'%;top:'+(Math.random()*72).toFixed(2)+'%;width:'+s+'px;height:'+s+'px;background:'+c+';--d:'+d+'s;--dl:'+dl+'s"></span>';
+        }
+        layer.innerHTML = html;
+      })();
+
       /* ============ Гирлянда ============ */
       function buildGarland(){
         var wrap = document.getElementById('garland');
@@ -521,7 +582,7 @@
           d += ' Q ' + cx.toFixed(1) + ' ' + y + ' ' + x.toFixed(1) + ' ' + base;
         }
         var n = Math.max(10, Math.floor(W/95));
-        var colors = ['#FFD166','#EF6F8B','#8ED9C0','#7FB3F5','#F5A25D'];
+        var colors = ['#FFD166','#FF6B8A','#7FE3C1','#7FB3F5','#F5A25D'];
         var bulbs = '';
         for(var j=1;j<n;j++){
           var t = j/n;
@@ -529,9 +590,9 @@
           var lt = t*seg - arc;
           var yy = (1-lt)*(1-lt)*base + 2*(1-lt)*lt*(base+2*sag) + lt*lt*base;
           var c = colors[j%colors.length];
-          bulbs += '<span class="bulb" style="left:'+(t*100).toFixed(2)+'%;top:'+yy.toFixed(1)+'px;background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.7), '+c+' 60%);box-shadow:0 0 10px 2px '+c+'99;animation-delay:'+((j%6)*.3).toFixed(1)+'s"></span>';
+          bulbs += '<span class="bulb" style="left:'+(t*100).toFixed(2)+'%;top:'+yy.toFixed(1)+'px;background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.85), '+c+' 60%);box-shadow:0 0 16px 4px '+c+'AA;animation-delay:'+((j%6)*.3).toFixed(1)+'s"></span>';
         }
-        wrap.innerHTML = '<svg class="wire" width="100%" height="80" viewBox="0 0 '+W+' 80" preserveAspectRatio="none"><path d="'+d+'" fill="none" stroke="#6B87A8" stroke-width="2.5" stroke-linecap="round"/></svg>' + bulbs;
+        wrap.innerHTML = '<svg class="wire" width="100%" height="80" viewBox="0 0 '+W+' 80" preserveAspectRatio="none"><path d="'+d+'" fill="none" stroke="#52678F" stroke-width="2.5" stroke-linecap="round"/></svg>' + bulbs;
       }
       buildGarland();
 
@@ -628,7 +689,7 @@
       var popped = 0;
 
       function confettiAt(x, y){
-        var colors = ['#F26D7D','#FFD166','#8ED9C0','#7FB3F5','#F5A25D','#C79BF2'];
+        var colors = ['#FF6B8A','#FFD166','#7FE3C1','#7FB3F5','#F5A25D','#C79BF2'];
         for(var i=0;i<26;i++){
           var p = document.createElement('span');
           p.className = 'confetti';
