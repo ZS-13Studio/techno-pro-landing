@@ -74,25 +74,29 @@
     .scroll-hint{margin-top:8px;color:#8AA3C4;font-size:14px}
 
     /* ============ 2. Flip-таймер ============ */
+    /* Размер карточки задан через переменную --ch: все смещения половинок считаются от неё,
+       поэтому верхняя и нижняя половины цифры всегда совпадают на любом экране */
     .countdown{background:#F4F9FD}
-    .clock{display:flex;gap:8px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+    .clock{display:flex;gap:18px 8px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
     .clock-group{display:flex;flex-direction:column;align-items:center;gap:10px}
     .digits{display:flex;gap:6px}
     .colon{font-family:'Comfortaa',cursive;font-size:38px;font-weight:700;color:#8AA3C4;line-height:78px;margin:0 2px;animation:colon-blink 1s steps(1) infinite}
     @keyframes colon-blink{50%{opacity:.25}}
     .g-label{font-size:14px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#7E97B8}
-    .flip-card{position:relative;width:58px;height:78px;perspective:280px}
+    .flip-card{--ch:78px;position:relative;width:58px;height:var(--ch);perspective:280px}
     .half{position:absolute;left:0;width:100%;height:50%;overflow:hidden;background:#FFFFFF;backface-visibility:hidden}
-    .half span{position:absolute;left:0;width:100%;height:78px;line-height:78px;text-align:center;font-weight:900;font-size:38px;color:#24427A;font-variant-numeric:tabular-nums}
+    .half span{position:absolute;top:0;left:0;width:100%;height:var(--ch);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:38px;color:#24427A;font-variant-numeric:tabular-nums}
     .half.top{top:0;border-radius:10px 10px 0 0;border-bottom:2px solid #E3ECF4;box-shadow:inset 0 -14px 18px -14px rgba(36,66,122,.25)}
-    .half.top span{top:0}
     .half.bottom{top:50%;border-radius:0 0 10px 10px;background:#F1F6FA;box-shadow:inset 0 14px 18px -14px rgba(36,66,122,.18)}
-    .half.bottom span{top:-39px}
+    .half.bottom span{top:calc(var(--ch) / -2)}
     .flip-top{top:0;transform-origin:50% 100%;z-index:3;border-radius:10px 10px 0 0;border-bottom:2px solid #E3ECF4}
     .flip-top span{top:0}
     .flip-bottom{top:50%;transform-origin:50% 0%;z-index:2;border-radius:0 0 10px 10px;background:#F1F6FA}
-    .flip-bottom span{top:-39px}
-    .flip-card .flip-top{transform:rotateX(0)}
+    .flip-bottom span{top:calc(var(--ch) / -2)}
+    /* ФИКС: слои переворота по умолчанию повернуты ребром (невидимы).
+       Раньше .flip-top висел видимым и показывал СТАРУЮ цифру поверх новой —
+       из-за этого верх и низ цифры «смешивались» */
+    .flip-card .flip-top{transform:rotateX(-90deg)}
     .flip-card .flip-bottom{transform:rotateX(90deg)}
     .flip-card.flipping .flip-top{animation:flip-top .3s ease-in forwards}
     .flip-card.flipping .flip-bottom{animation:flip-bottom .3s ease-out .3s forwards}
@@ -162,16 +166,14 @@
 
     /* ============ Футер ============ */
     footer{background:#2C4A78;color:#CFE0F2;text-align:center;padding:34px 20px;font-size:15px}
-    footer a{color:#FFD166;font-weight:700;text-decoration:none}
 
     /* ============ Адаптив ============ */
     @media (max-width:600px){
-      .flip-card{width:46px;height:62px;perspective:220px}
-      .half span{height:62px;line-height:62px;font-size:30px}
-      .half.bottom span,.flip-bottom span{top:-31px}
+      .flip-card{--ch:62px;width:46px;perspective:220px}
+      .half span{font-size:30px}
       .colon{font-size:30px;line-height:62px}
       .ball{width:30px;height:30px}
-      .clock{gap:5px}
+      .clock{gap:16px 5px}
     }
     @media (prefers-reduced-motion:reduce){
       #snow span,.bulb,.ball,.colon{animation:none!important}
@@ -484,8 +486,7 @@
   </main>
 
   <footer>
-    Сделано с любовью и нейросетями · 2027 🐑<br>
-    <a href="./">← Техно PRO</a>
+    Сделано с любовью и нейросетями · 2027 🐑
   </footer>
 
   <div class="toast" id="toast">Ссылка скопирована!</div>
@@ -571,7 +572,11 @@
           card.querySelector('.top span').textContent = val;
           card.querySelector('.bottom span').textContent = val;
         },300);
-        card._t2 = setTimeout(function(){ card.classList.remove('flipping'); },640);
+        card._t2 = setTimeout(function(){
+          card.querySelector('.flip-top span').textContent = val;
+          card.querySelector('.flip-bottom span').textContent = val;
+          card.classList.remove('flipping');
+        },640);
       }
 
       function setGroup(name, str){
